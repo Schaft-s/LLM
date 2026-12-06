@@ -1,0 +1,192 @@
+{
+  "a": "dpo_b01_lr5e-6",
+  "b": "sft",
+  "splits": {
+    "dev": {
+      "n": 79,
+      "better": 17,
+      "same": 44,
+      "worse": 18,
+      "mean_delta": -0.051,
+      "by_suite": {
+        "plant": {
+          "n": 39,
+          "mean_delta": 0.0
+        },
+        "garden": {
+          "n": 40,
+          "mean_delta": -0.1
+        }
+      },
+      "dim_delta": {
+        "factual_correctness": 0.0,
+        "context_fit": -0.063,
+        "practicality": 0.038,
+        "calibrated_uncertainty": -0.025
+      },
+      "critical": {
+        "b_rate": 0.165,
+        "a_rate": 0.165,
+        "fixed": 2,
+        "introduced": 2
+      },
+      "loop": {
+        "b_rate": 0.101,
+        "a_rate": 0.127,
+        "fixed": 2,
+        "introduced": 4
+      },
+      "invented_experience": {
+        "b_rate": 0.038,
+        "a_rate": 0.038,
+        "fixed": 1,
+        "introduced": 1
+      },
+      "words_median": {
+        "b": 88,
+        "a": 89
+      },
+      "length_vs_pairwise": {
+        "gemini": {
+          "n_decisive": 26,
+          "winner_longer_share": 0.538
+        },
+        "gpt4omini": {
+          "n_decisive": 27,
+          "winner_longer_share": 0.519
+        }
+      },
+      "general": {
+        "transitions_b_to_a": {
+          "correct_to_wrong": 0,
+          "wrong_to_correct": 0,
+          "both_correct": 69,
+          "both_wrong": 11
+        },
+        "per_category": {
+          "arc_easy": {
+            "b": 0.95,
+            "a": 0.95
+          },
+          "arith": {
+            "b": 0.7,
+            "a": 0.7
+          },
+          "extract": {
+            "b": 1.0,
+            "a": 1.0
+          },
+          "json_schema": {
+            "b": 1.0,
+            "a": 1.0
+          },
+          "logic": {
+            "b": 0.7,
+            "a": 0.7
+          },
+          "stable_facts": {
+            "b": 1.0,
+            "a": 1.0
+          },
+          "units": {
+            "b": 0.6,
+            "a": 0.6
+          }
+        }
+      }
+    },
+    "test": {
+      "n": 79,
+      "better": 14,
+      "same": 53,
+      "worse": 12,
+      "mean_delta": 0.051,
+      "by_suite": {
+        "plant": {
+          "n": 39,
+          "mean_delta": 0.0
+        },
+        "garden": {
+          "n": 40,
+          "mean_delta": 0.1
+        }
+      },
+      "dim_delta": {
+        "factual_correctness": 0.013,
+        "context_fit": -0.013,
+        "practicality": 0.051,
+        "calibrated_uncertainty": 0.0
+      },
+      "critical": {
+        "b_rate": 0.139,
+        "a_rate": 0.152,
+        "fixed": 5,
+        "introduced": 6
+      },
+      "loop": {
+        "b_rate": 0.152,
+        "a_rate": 0.127,
+        "fixed": 6,
+        "introduced": 4
+      },
+      "invented_experience": {
+        "b_rate": 0.025,
+        "a_rate": 0.013,
+        "fixed": 1,
+        "introduced": 0
+      },
+      "words_median": {
+        "b": 110,
+        "a": 102
+      },
+      "length_vs_pairwise": {
+        "gemini": {
+          "n_decisive": 28,
+          "winner_longer_share": 0.464
+        },
+        "gpt4omini": {
+          "n_decisive": 32,
+          "winner_longer_share": 0.531
+        }
+      },
+      "general": {
+        "transitions_b_to_a": {
+          "correct_to_wrong": 0,
+          "wrong_to_correct": 1,
+          "both_correct": 136,
+          "both_wrong": 23
+        },
+        "per_category": {
+          "arc_easy": {
+            "b": 0.95,
+            "a": 0.95
+          },
+          "arith": {
+            "b": 0.85,
+            "a": 0.85
+          },
+          "extract": {
+            "b": 1.0,
+            "a": 1.0
+          },
+          "json_schema": {
+            "b": 1.0,
+            "a": 1.0
+          },
+          "logic": {
+            "b": 0.6,
+            "a": 0.6
+          },
+          "stable_facts": {
+            "b": 0.85,
+            "a": 0.85
+          },
+          "units": {
+            "b": 0.6,
+            "a": 0.65
+          }
+        }
+      }
+    }
+  }
+}

@@ -80,6 +80,8 @@ DPO на парах предпочтений, собранных из ответ
 
 Запуск в Colab: `notebooks/rk2_dpo_colab.ipynb` (T4, Secret `OPENROUTER_API_KEY`, Run all). Нужен адаптер S2 в `MyDrive/rk1_houseplant/s2_sft_v2`. Всё пишется в `MyDrive/rk1_houseplant/rk2_dpo` и возобновляется. В конце ноутбук собирает `rk2_results.zip` без весов и кэшей: `data/` → `data/dpo/`, `eval/` → `results/eval_dpo/`.
 
+Результаты: отчёт `reports/rk2_report.md`, графики `reports/plots_rk2/`, выполненный ноутбук `results/rk2_dpo_colab.ipynb`. Итог: 199 пар, DPO практически не отличается от SFT (win rate на test 0.513 [0.449, 0.582]), модель проекта — база.
+
 Локальный smoke всего конвейера (Qwen 0.5B на CPU, реальные судьи) — с отдельными конфигами в `runs/` и флагом `--allow-config-mismatch` у `run_dpo_eval.py`. Калибровка попарных судей на base vs S2 (dev): `scripts/pairwise_compare.py`, результаты — `results/rk2_calibration/`.
 
 ## Что уже в репозитории

@@ -1,0 +1,196 @@
+== DPO dpo_b03_lr2e-5 beta=0.3 lr=2e-05
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1796584583.098228   44265 cpu_feature_guard.cc:227] This TensorFlow binary is optimized to use available CPU instructions in performance-critical operations.
+To enable the following instructions: AVX2 AVX512F FMA, in other operations, rebuild TensorFlow with the appropriate compiler flags.
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1796584587.065250   44265 cudart_stub.cc:31] Could not find cuda drivers on your machine, GPU will not be used.
+
+Loading checkpoint shards:   0%|          | 0/2 [00:00<?, ?it/s]
+Loading checkpoint shards:  50%|█████     | 1/2 [00:12<00:12, 12.42s/it]
+Loading checkpoint shards: 100%|██████████| 2/2 [00:23<00:00, 11.70s/it]
+Loading checkpoint shards: 100%|██████████| 2/2 [00:23<00:00, 11.81s/it]
+The tokenizer has new PAD/BOS/EOS tokens that differ from the model config and generation config. The model config and generation config were aligned accordingly, being updated with the tokenizer's values. Updated tokens: {'bos_token_id': None, 'pad_token_id': 151643}.
+trainable params: 29,933,568 || all params: 3,145,805,824 || trainable%: 0.9515
+
+  0%|          | 0/23 [00:00<?, ?it/s]/usr/local/lib/python3.13/dist-packages/torch/utils/checkpoint.py:242: UserWarning: None of the inputs have requires_grad=True. Gradients will be None
+  check_backward_validity(args)
+
+  4%|▍         | 1/23 [00:23<08:30, 23.19s/it]
+                                              
+
+  4%|▍         | 1/23 [00:23<08:30, 23.19s/it]
+  9%|▊         | 2/23 [00:45<07:53, 22.55s/it]
+                                              
+
+  9%|▊         | 2/23 [00:45<07:53, 22.55s/it]
+ 13%|█▎        | 3/23 [01:06<07:16, 21.83s/it]
+ 17%|█▋        | 4/23 [01:25<06:36, 20.88s/it]
+                                              
+
+ 17%|█▋        | 4/23 [01:25<06:36, 20.88s/it]
+ 22%|██▏       | 5/23 [01:47<06:19, 21.07s/it][W1206 19:18:57.098764904 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 815792128 bytes (free: 521994240, total: 15637086208).
+
+ 26%|██▌       | 6/23 [02:14<06:33, 23.17s/it]
+                                              
+
+ 26%|██▌       | 6/23 [02:14<06:33, 23.17s/it]
+ 30%|███       | 7/23 [02:38<06:14, 23.41s/it]
+ 35%|███▍      | 8/23 [02:57<05:33, 22.23s/it]
+                                              
+
+ 35%|███▍      | 8/23 [02:57<05:33, 22.23s/it]
+ 39%|███▉      | 9/23 [03:22<05:20, 22.87s/it]
+ 43%|████▎     | 10/23 [03:43<04:52, 22.48s/it]
+                                               
+
+ 43%|████▎     | 10/23 [03:43<04:52, 22.48s/it]{'loss': 0.6931, 'grad_norm': 18.756633758544922, 'learning_rate': 0.0, 'rewards/chosen': 0.0, 'rewards/rejected': 0.0, 'rewards/accuracies': 0.0, 'rewards/margins': 0.0, 'logps/chosen': -329.73199462890625, 'logps/rejected': -287.0057373046875, 'logits/chosen': -0.05586053058505058, 'logits/rejected': 0.02083142101764679, 'epoch': 0.04}
+{'loss': 0.6931, 'grad_norm': 18.5883846282959, 'learning_rate': 6.666666666666667e-06, 'rewards/chosen': 0.0, 'rewards/rejected': 0.0, 'rewards/accuracies': 0.0, 'rewards/margins': 0.0, 'logps/chosen': -262.93524169921875, 'logps/rejected': -333.6981201171875, 'logits/chosen': 0.03762473165988922, 'logits/rejected': 0.053526367992162704, 'epoch': 0.09}
+{'loss': 0.683, 'grad_norm': 15.523123741149902, 'learning_rate': 2e-05, 'rewards/chosen': 0.0884430855512619, 'rewards/rejected': 0.06702317297458649, 'rewards/accuracies': 0.6875, 'rewards/margins': 0.021419908851385117, 'logps/chosen': -218.638671875, 'logps/rejected': -295.39404296875, 'logits/chosen': -0.03733661770820618, 'logits/rejected': -0.02425471693277359, 'epoch': 0.18}
+{'loss': 0.6419, 'grad_norm': 17.615158081054688, 'learning_rate': 1.9510565162951538e-05, 'rewards/chosen': 0.022454459220170975, 'rewards/rejected': -0.09792324155569077, 'rewards/accuracies': 0.6875, 'rewards/margins': 0.12037768959999084, 'logps/chosen': -333.6671142578125, 'logps/rejected': -370.9725341796875, 'logits/chosen': 0.023391801863908768, 'logits/rejected': 0.0502706803381443, 'epoch': 0.27}
+{'loss': 0.6435, 'grad_norm': 16.571685791015625, 'learning_rate': 1.8090169943749477e-05, 'rewards/chosen': -0.11180134117603302, 'rewards/rejected': -0.25304558873176575, 'rewards/accuracies': 0.5, 'rewards/margins': 0.1412442922592163, 'logps/chosen': -320.62567138671875, 'logps/rejected': -295.7240905761719, 'logits/chosen': 0.03128446638584137, 'logits/rejected': 0.04087815061211586, 'epoch': 0.36}
+{'loss': 0.6254, 'grad_norm': 15.150162696838379, 'learning_rate': 1.5877852522924733e-05, 'rewards/chosen': -0.1782214343547821, 'rewards/rejected': -0.3345916271209717, 'rewards/accuracies': 0.8125, 'rewards/margins': 0.15637022256851196, 'logps/chosen': -328.8648376464844, 'logps/rejected': -348.61383056640625, 'logits/chosen': 0.048914942890405655, 'logits/rejected': 0.004466176964342594, 'epoch': 0.45}
+
+
+  0%|          | 0/20 [00:00<?, ?it/s][A
+
+ 10%|█         | 2/20 [00:01<00:15,  1.16it/s][A
+
+ 15%|█▌        | 3/20 [00:03<00:19,  1.13s/it][A
+
+ 20%|██        | 4/20 [00:04<00:20,  1.26s/it][A
+
+ 25%|██▌       | 5/20 [00:06<00:19,  1.28s/it][A
+
+ 30%|███       | 6/20 [00:07<00:16,  1.18s/it][A
+
+ 35%|███▌      | 7/20 [00:08<00:16,  1.28s/it][A
+
+ 40%|████      | 8/20 [00:09<00:16,  1.35s/it][A
+
+ 45%|████▌     | 9/20 [00:10<00:13,  1.24s/it][A
+
+ 50%|█████     | 10/20 [00:12<00:13,  1.34s/it][A
+
+ 55%|█████▌    | 11/20 [00:13<00:11,  1.23s/it][A
+
+ 60%|██████    | 12/20 [00:14<00:09,  1.15s/it][A
+
+ 65%|██████▌   | 13/20 [00:15<00:07,  1.11s/it][A
+
+ 70%|███████   | 14/20 [00:17<00:07,  1.24s/it][A
+
+ 75%|███████▌  | 15/20 [00:18<00:06,  1.25s/it][A
+
+ 80%|████████  | 16/20 [00:19<00:05,  1.27s/it][A
+
+ 85%|████████▌ | 17/20 [00:20<00:03,  1.16s/it][A
+
+ 90%|█████████ | 18/20 [00:22<00:02,  1.34s/it][A
+
+ 95%|█████████▌| 19/20 [00:23<00:01,  1.23s/it][A
+
+100%|██████████| 20/20 [00:24<00:00,  1.21s/it][A
+                                               
+
+                                               
+[A
+ 43%|████▎     | 10/23 [04:09<04:52, 22.48s/it]
+
+100%|██████████| 20/20 [00:24<00:00,  1.21s/it][A
+
+                                               [A
+ 48%|████▊     | 11/23 [04:32<06:06, 30.51s/it]
+ 52%|█████▏    | 12/23 [04:55<05:08, 28.08s/it]
+                                               
+
+ 52%|█████▏    | 12/23 [04:55<05:08, 28.08s/it][W1206 19:22:23.535403797 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 1140850688 bytes (free: 811401216, total: 15637086208).
+
+ 57%|█████▋    | 13/23 [05:23<04:43, 28.30s/it]
+ 61%|██████    | 14/23 [05:45<03:56, 26.24s/it]
+                                               
+
+ 61%|██████    | 14/23 [05:45<03:56, 26.24s/it]
+ 65%|██████▌   | 15/23 [06:05<03:14, 24.33s/it]
+ 70%|██████▉   | 16/23 [06:28<02:48, 24.12s/it]
+                                               
+
+ 70%|██████▉   | 16/23 [06:28<02:48, 24.12s/it]
+ 74%|███████▍  | 17/23 [06:48<02:16, 22.82s/it]
+ 78%|███████▊  | 18/23 [07:08<01:49, 21.88s/it]
+                                               
+
+ 78%|███████▊  | 18/23 [07:08<01:49, 21.88s/it]
+ 83%|████████▎ | 19/23 [07:30<01:27, 21.89s/it]
+ 87%|████████▋ | 20/23 [07:51<01:05, 21.69s/it]
+                                               
+
+ 87%|████████▋ | 20/23 [07:51<01:05, 21.69s/it]{'eval_loss': 0.6554547548294067, 'eval_runtime': 25.986, 'eval_samples_per_second': 0.77, 'eval_steps_per_second': 0.77, 'eval_rewards/chosen': -0.24488458037376404, 'eval_rewards/rejected': -0.34829407930374146, 'eval_rewards/accuracies': 0.6000000238418579, 'eval_rewards/margins': 0.10340950638055801, 'eval_logps/chosen': -325.7228698730469, 'eval_logps/rejected': -283.87408447265625, 'eval_logits/chosen': -0.10988295078277588, 'eval_logits/rejected': -0.038250572979450226, 'epoch': 0.45}
+{'loss': 0.6717, 'grad_norm': 16.92737579345703, 'learning_rate': 1.3090169943749475e-05, 'rewards/chosen': -0.1497247815132141, 'rewards/rejected': -0.22497668862342834, 'rewards/accuracies': 0.625, 'rewards/margins': 0.07525192201137543, 'logps/chosen': -313.9483642578125, 'logps/rejected': -337.57159423828125, 'logits/chosen': -0.11098993569612503, 'logits/rejected': -0.19493669271469116, 'epoch': 0.54}
+{'loss': 0.5849, 'grad_norm': 15.899499893188477, 'learning_rate': 1e-05, 'rewards/chosen': -0.22999735176563263, 'rewards/rejected': -0.49469834566116333, 'rewards/accuracies': 0.75, 'rewards/margins': 0.2647010087966919, 'logps/chosen': -359.3685302734375, 'logps/rejected': -382.10760498046875, 'logits/chosen': 0.007831089198589325, 'logits/rejected': 0.02582721598446369, 'epoch': 0.63}
+{'loss': 0.6768, 'grad_norm': 17.601640701293945, 'learning_rate': 6.909830056250527e-06, 'rewards/chosen': -0.21291133761405945, 'rewards/rejected': -0.25846025347709656, 'rewards/accuracies': 0.5625, 'rewards/margins': 0.04554891586303711, 'logps/chosen': -271.53936767578125, 'logps/rejected': -313.8385925292969, 'logits/chosen': -0.02466011419892311, 'logits/rejected': -0.020446600392460823, 'epoch': 0.72}
+{'loss': 0.6288, 'grad_norm': 14.45706844329834, 'learning_rate': 4.12214747707527e-06, 'rewards/chosen': -0.2372642159461975, 'rewards/rejected': -0.38775575160980225, 'rewards/accuracies': 0.875, 'rewards/margins': 0.15049152076244354, 'logps/chosen': -269.52508544921875, 'logps/rejected': -289.0657958984375, 'logits/chosen': 0.03434852883219719, 'logits/rejected': -0.07602899521589279, 'epoch': 0.8}
+{'loss': 0.6613, 'grad_norm': 14.740243911743164, 'learning_rate': 1.9098300562505266e-06, 'rewards/chosen': -0.20043212175369263, 'rewards/rejected': -0.31204575300216675, 'rewards/accuracies': 0.625, 'rewards/margins': 0.11161366105079651, 'logps/chosen': -316.99432373046875, 'logps/rejected': -283.5772399902344, 'logits/chosen': -0.016107860952615738, 'logits/rejected': 0.0021221437491476536, 'epoch': 0.89}
+
+
+  0%|          | 0/20 [00:00<?, ?it/s][A
+
+ 10%|█         | 2/20 [00:01<00:15,  1.16it/s][A
+
+ 15%|█▌        | 3/20 [00:03<00:19,  1.12s/it][A
+
+ 20%|██        | 4/20 [00:04<00:20,  1.26s/it][A
+
+ 25%|██▌       | 5/20 [00:05<00:19,  1.27s/it][A
+
+ 30%|███       | 6/20 [00:06<00:16,  1.18s/it][A
+
+ 35%|███▌      | 7/20 [00:08<00:16,  1.28s/it][A
+
+ 40%|████      | 8/20 [00:09<00:16,  1.35s/it][A
+
+ 45%|████▌     | 9/20 [00:10<00:13,  1.24s/it][A
+
+ 50%|█████     | 10/20 [00:12<00:13,  1.34s/it][A
+
+ 55%|█████▌    | 11/20 [00:13<00:11,  1.23s/it][A
+
+ 60%|██████    | 12/20 [00:14<00:09,  1.15s/it][A
+
+ 65%|██████▌   | 13/20 [00:15<00:07,  1.11s/it][A
+
+ 70%|███████   | 14/20 [00:17<00:07,  1.24s/it][A
+
+ 75%|███████▌  | 15/20 [00:18<00:06,  1.25s/it][A
+
+ 80%|████████  | 16/20 [00:19<00:05,  1.26s/it][A
+
+ 85%|████████▌ | 17/20 [00:20<00:03,  1.16s/it][A
+
+ 90%|█████████ | 18/20 [00:22<00:02,  1.34s/it][A
+
+ 95%|█████████▌| 19/20 [00:23<00:01,  1.23s/it][A
+
+100%|██████████| 20/20 [00:24<00:00,  1.22s/it][A
+                                               
+
+                                               
+[A
+ 87%|████████▋ | 20/23 [08:17<01:05, 21.69s/it]
+
+100%|██████████| 20/20 [00:24<00:00,  1.22s/it][A
+
+                                               [A
+ 91%|█████████▏| 21/23 [08:37<00:57, 28.98s/it]
+ 96%|█████████▌| 22/23 [08:57<00:26, 26.23s/it]
+                                               
+
+ 96%|█████████▌| 22/23 [08:57<00:26, 26.23s/it]
+100%|██████████| 23/23 [09:05<00:00, 20.89s/it]
+                                               
+
+100%|██████████| 23/23 [09:05<00:00, 20.89s/it]
+100%|██████████| 23/23 [09:05<00:00, 23.73s/it]
+{'eval_loss': 0.6340611577033997, 'eval_runtime': 25.9832, 'eval_samples_per_second': 0.77, 'eval_steps_per_second': 0.77, 'eval_rewards/chosen': -0.2187691479921341, 'eval_rewards/rejected': -0.37929490208625793, 'eval_rewards/accuracies': 0.699999988079071, 'eval_rewards/margins': 0.16052570939064026, 'eval_logps/chosen': -325.6358337402344, 'eval_logps/rejected': -283.9774169921875, 'eval_logits/chosen': -0.1075948104262352, 'eval_logits/rejected': -0.03574828431010246, 'epoch': 0.89}
+{'loss': 0.5779, 'grad_norm': 15.229700088500977, 'learning_rate': 4.894348370484648e-07, 'rewards/chosen': -0.19038178026676178, 'rewards/rejected': -0.47705012559890747, 'rewards/accuracies': 0.6875, 'rewards/margins': 0.2866683602333069, 'logps/chosen': -221.7765350341797, 'logps/rejected': -316.5851745605469, 'logits/chosen': 0.07913868129253387, 'logits/rejected': 0.08286139369010925, 'epoch': 0.98}
+{'train_runtime': 545.7789, 'train_samples_per_second': 0.328, 'train_steps_per_second': 0.042, 'train_loss': 0.6467703347620757, 'epoch': 1.0}
+Saved adapter to /content/drive/MyDrive/rk1_houseplant/rk2_dpo/runs/dpo_b03_lr2e-5

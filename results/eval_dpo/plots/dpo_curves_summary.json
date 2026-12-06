@@ -1,0 +1,245 @@
+{
+  "dpo_b01_lr5e-6": {
+    "last_train_window": {
+      "loss": 0.6847,
+      "rewards/chosen": -0.027749761939048767,
+      "rewards/rejected": -0.046889908611774445,
+      "rewards/margins": 0.019140148690591257,
+      "rewards/accuracies": 0.6458333333333334,
+      "logps/chosen": -269.0116373697917,
+      "logps/rejected": -295.57069905598956
+    },
+    "eval": [
+      {
+        "eval_logits/chosen": -0.1128341555595398,
+        "eval_logits/rejected": -0.04157337546348572,
+        "eval_logps/chosen": -325.05291748046875,
+        "eval_logps/rejected": -282.9791564941406,
+        "eval_loss": 0.6879392862319946,
+        "eval_rewards/accuracies": 0.44999998807907104,
+        "eval_rewards/chosen": -0.01463470421731472,
+        "eval_rewards/margins": 0.011968879029154778,
+        "eval_rewards/rejected": -0.026603583246469498,
+        "eval_runtime": 26.2924,
+        "eval_samples_per_second": 0.761,
+        "eval_steps_per_second": 0.761,
+        "step": 10
+      },
+      {
+        "eval_logits/chosen": -0.11119596660137177,
+        "eval_logits/rejected": -0.03984060510993004,
+        "eval_logps/chosen": -325.21319580078125,
+        "eval_logps/rejected": -283.1768798828125,
+        "eval_loss": 0.6862392425537109,
+        "eval_rewards/accuracies": 0.4000000059604645,
+        "eval_rewards/chosen": -0.03065941110253334,
+        "eval_rewards/margins": 0.01571800373494625,
+        "eval_rewards/rejected": -0.04637741670012474,
+        "eval_runtime": 26.0543,
+        "eval_samples_per_second": 0.768,
+        "eval_steps_per_second": 0.768,
+        "step": 20
+      }
+    ],
+    "info": {
+      "run": {
+        "name": "dpo_b01_lr5e-6",
+        "beta": 0.1,
+        "learning_rate": 5e-06
+      },
+      "init_adapter": "/content/drive/MyDrive/rk1_houseplant/s2_sft_v2",
+      "n_train": 179,
+      "n_eval": 20,
+      "global_steps": 23,
+      "train_runtime_s": 532.5,
+      "peak_gpu_mem_gb": 7.17,
+      "trainer": {
+        "per_device_train_batch_size": 1,
+        "per_device_eval_batch_size": 1,
+        "gradient_accumulation_steps": 8,
+        "num_train_epochs": 1,
+        "lr_scheduler_type": "cosine",
+        "logging_steps": 2,
+        "logging_first_step": true,
+        "eval_strategy": "steps",
+        "eval_steps": 10,
+        "save_strategy": "no",
+        "fp16": true,
+        "bf16": false,
+        "optim": "paged_adamw_8bit",
+        "gradient_checkpointing": true,
+        "report_to": "none",
+        "warmup_ratio": 0.1
+      },
+      "dpo": {
+        "max_prompt_length": 512,
+        "max_completion_length": 512,
+        "max_length": 1024,
+        "loss_type": "sigmoid",
+        "seed": 42
+      }
+    }
+  },
+  "dpo_b01_lr2e-5": {
+    "last_train_window": {
+      "loss": 0.6619,
+      "rewards/chosen": -0.06405015041430791,
+      "rewards/rejected": -0.13191684832175574,
+      "rewards/margins": 0.06786668921510379,
+      "rewards/accuracies": 0.75,
+      "logps/chosen": -269.37464904785156,
+      "logps/rejected": -296.42095947265625
+    },
+    "eval": [
+      {
+        "eval_logits/chosen": -0.10989632457494736,
+        "eval_logits/rejected": -0.038293082267045975,
+        "eval_logps/chosen": -325.7453308105469,
+        "eval_logps/rejected": -283.92144775390625,
+        "eval_loss": 0.6762768030166626,
+        "eval_rewards/accuracies": 0.6000000238418579,
+        "eval_rewards/chosen": -0.0838746577501297,
+        "eval_rewards/margins": 0.036960795521736145,
+        "eval_rewards/rejected": -0.12083544582128525,
+        "eval_runtime": 25.7284,
+        "eval_samples_per_second": 0.777,
+        "eval_steps_per_second": 0.777,
+        "step": 10
+      },
+      {
+        "eval_logits/chosen": -0.10662861168384552,
+        "eval_logits/rejected": -0.03495984151959419,
+        "eval_logps/chosen": -325.63232421875,
+        "eval_logps/rejected": -283.9718933105469,
+        "eval_loss": 0.668968915939331,
+        "eval_rewards/accuracies": 0.699999988079071,
+        "eval_rewards/chosen": -0.07257576286792755,
+        "eval_rewards/margins": 0.05330550670623779,
+        "eval_rewards/rejected": -0.12588128447532654,
+        "eval_runtime": 25.8145,
+        "eval_samples_per_second": 0.775,
+        "eval_steps_per_second": 0.775,
+        "step": 20
+      }
+    ],
+    "info": {
+      "run": {
+        "name": "dpo_b01_lr2e-5",
+        "beta": 0.1,
+        "learning_rate": 2e-05
+      },
+      "init_adapter": "/content/drive/MyDrive/rk1_houseplant/s2_sft_v2",
+      "n_train": 179,
+      "n_eval": 20,
+      "global_steps": 23,
+      "train_runtime_s": 546.8,
+      "peak_gpu_mem_gb": 7.17,
+      "trainer": {
+        "per_device_train_batch_size": 1,
+        "per_device_eval_batch_size": 1,
+        "gradient_accumulation_steps": 8,
+        "num_train_epochs": 1,
+        "lr_scheduler_type": "cosine",
+        "logging_steps": 2,
+        "logging_first_step": true,
+        "eval_strategy": "steps",
+        "eval_steps": 10,
+        "save_strategy": "no",
+        "fp16": true,
+        "bf16": false,
+        "optim": "paged_adamw_8bit",
+        "gradient_checkpointing": true,
+        "report_to": "none",
+        "warmup_ratio": 0.1
+      },
+      "dpo": {
+        "max_prompt_length": 512,
+        "max_completion_length": 512,
+        "max_length": 1024,
+        "loss_type": "sigmoid",
+        "seed": 42
+      }
+    }
+  },
+  "dpo_b03_lr2e-5": {
+    "last_train_window": {
+      "loss": 0.6226666666666666,
+      "rewards/chosen": -0.20935937265555063,
+      "rewards/rejected": -0.3922838767369588,
+      "rewards/margins": 0.18292451401551565,
+      "rewards/accuracies": 0.7291666666666666,
+      "logps/chosen": -269.4319814046224,
+      "logps/rejected": -296.40940348307294
+    },
+    "eval": [
+      {
+        "eval_logits/chosen": -0.10988295078277588,
+        "eval_logits/rejected": -0.038250572979450226,
+        "eval_logps/chosen": -325.7228698730469,
+        "eval_logps/rejected": -283.87408447265625,
+        "eval_loss": 0.6554547548294067,
+        "eval_rewards/accuracies": 0.6000000238418579,
+        "eval_rewards/chosen": -0.24488458037376404,
+        "eval_rewards/margins": 0.10340950638055801,
+        "eval_rewards/rejected": -0.34829407930374146,
+        "eval_runtime": 25.986,
+        "eval_samples_per_second": 0.77,
+        "eval_steps_per_second": 0.77,
+        "step": 10
+      },
+      {
+        "eval_logits/chosen": -0.1075948104262352,
+        "eval_logits/rejected": -0.03574828431010246,
+        "eval_logps/chosen": -325.6358337402344,
+        "eval_logps/rejected": -283.9774169921875,
+        "eval_loss": 0.6340611577033997,
+        "eval_rewards/accuracies": 0.699999988079071,
+        "eval_rewards/chosen": -0.2187691479921341,
+        "eval_rewards/margins": 0.16052570939064026,
+        "eval_rewards/rejected": -0.37929490208625793,
+        "eval_runtime": 25.9832,
+        "eval_samples_per_second": 0.77,
+        "eval_steps_per_second": 0.77,
+        "step": 20
+      }
+    ],
+    "info": {
+      "run": {
+        "name": "dpo_b03_lr2e-5",
+        "beta": 0.3,
+        "learning_rate": 2e-05
+      },
+      "init_adapter": "/content/drive/MyDrive/rk1_houseplant/s2_sft_v2",
+      "n_train": 179,
+      "n_eval": 20,
+      "global_steps": 23,
+      "train_runtime_s": 546.5,
+      "peak_gpu_mem_gb": 7.17,
+      "trainer": {
+        "per_device_train_batch_size": 1,
+        "per_device_eval_batch_size": 1,
+        "gradient_accumulation_steps": 8,
+        "num_train_epochs": 1,
+        "lr_scheduler_type": "cosine",
+        "logging_steps": 2,
+        "logging_first_step": true,
+        "eval_strategy": "steps",
+        "eval_steps": 10,
+        "save_strategy": "no",
+        "fp16": true,
+        "bf16": false,
+        "optim": "paged_adamw_8bit",
+        "gradient_checkpointing": true,
+        "report_to": "none",
+        "warmup_ratio": 0.1
+      },
+      "dpo": {
+        "max_prompt_length": 512,
+        "max_completion_length": 512,
+        "max_length": 1024,
+        "loss_type": "sigmoid",
+        "seed": 42
+      }
+    }
+  }
+}

@@ -1,0 +1,103 @@
+# RK2: DPO on top of the SFT v2 adapter (S2). Everything below is fixed before the first T4 run.
+# Policy and reference = S2 (base 4-bit + adapter s2_sft_v2, the "sft_final" of results/eval_s2).
+
+prompts:
+  # Fresh Gardening SE questions from the SFT v2 pool: not in SFT train, not in plant/garden dev/test,
+  # no image in the question, question text judged sufficient, not off-topic.
+  n_indoor: 300           # judge domain indoor_container (plant_dev/test side)
+  n_outdoor: 300          # outdoor_garden + other_plant (garden_dev/test side)
+  max_prompt_tokens: 400  # user message only; the system prompt adds ~80
+  seed: 42
+
+candidates:
+  k: 4
+  temperature: 0.8
+  top_p: 0.95
+  max_new_tokens: 512     # same cap as evaluation
+  batch_prompts: 8        # x k sequences per generate() call
+
+# Labels preference pairs. Different family from the evaluation judge (configs/judge.yaml),
+# same model as the SFT v2 data judge.
+preference_judge:
+  provider: openrouter
+  base_url: https://openrouter.ai/api/v1/chat/completions
+  model: anthropic/claude-haiku-5.5
+  temperature: null       # not supported by the model; verdicts are cached
+  max_tokens: 400
+  reasoning: {enabled: false}
+  allow_fallbacks: true   # same Anthropic weights on every listed provider
+  require_parameters: true
+  provider_order: [anthropic, google-vertex, claude-on-aws]
+  provider_only: [anthropic, google-vertex, claude-on-aws]
+  rubric_version: pref_v1  # verdict cache: <data-dir>/judge_cache
+  workers: 12
+
+pairs:
+  # chosen = best eligible sample, rejected = worst sample of the same prompt (pointwise judge scores)
+  min_gap: 2              # judge total points between chosen and rejected (critical counts as -1)
+  min_chosen_total: 4
+  # chosen must not be critical, truncated at max_new_tokens, looping, or claim personal experience
+  confirm_pairwise: true  # same judge, both answer orders; keep the pair only if chosen wins both
+  eval_fraction: 0.1      # held-out pairs for DPO eval loss / reward accuracy
+  seed: 42
+
+dpo:
+  max_prompt_length: 512
+  max_completion_length: 512
+  max_length: 1024
+  loss_type: sigmoid
+  seed: 42
+  trainer:
+    per_device_train_batch_size: 1
+    per_device_eval_batch_size: 1
+    gradient_accumulation_steps: 8
+    num_train_epochs: 1
+    warmup_ratio: 0.1
+    lr_scheduler_type: cosine
+    logging_steps: 2
+    logging_first_step: true  # step 1 runs before any update: rewards must be exactly 0 (reference = SFT)
+    eval_strategy: steps
+    eval_steps: 10
+    save_strategy: "no"
+    fp16: true
+    bf16: false
+    optim: paged_adamw_8bit
+    gradient_checkpointing: true
+    report_to: none
+  # L-shaped sweep: learning rate at beta 0.1, then beta at the higher learning rate.
+  # Names become PEFT adapter names: no dots.
+  runs:
+    - {name: dpo_b01_lr5e-6, beta: 0.1, learning_rate: 5.0e-6}
+    - {name: dpo_b01_lr2e-5, beta: 0.1, learning_rate: 2.0e-5}
+    - {name: dpo_b03_lr2e-5, beta: 0.3, learning_rate: 2.0e-5}
+
+eval:
+  # base and sft generations + judgments from RK1 SFT v2: same 4-bit model object, tokenizer,
+  # system prompt, decoding and per-batch seeds, so they are reused instead of regenerated.
+  reuse_dir: results/eval_s2
+  reuse_variants: {base: base, sft_final: sft}
+  batch_size: 8
+  # Selection among DPO runs (dev only):
+  #   1. guard: general_dev drop vs base <= 5 pp (RK1 rule);
+  #   2. pick the highest judge mean over plant_dev + garden_dev; ties -> earlier run in the list.
+  # Hypothesis (test, reported once): selected DPO beats SFT pairwise, win rate > 0.5 with the
+  # bootstrap 95% CI above 0.5 for the main pairwise judge, same direction for the second judge.
+  # DPO replaces base as the project model only if it also passes the RK1 rule vs base.
+  max_general_dev_drop_pp: 5.0
+  pairwise_judges:
+    - name: gpt4omini
+      model: openai/gpt-4o-mini
+      temperature: 0
+    - name: gemini
+      model: google/gemini-3.1-flash-lite
+      temperature: 0
+  pairwise_workers: 8
+  bootstrap: 2000
+
+files:
+  prompts: prompts.jsonl
+  candidates: candidates.jsonl
+  candidates_judged: candidates_judged.jsonl
+  pairs_train: preference_train.jsonl
+  pairs_eval: preference_eval.jsonl
+  pairs_report: preference_report.json

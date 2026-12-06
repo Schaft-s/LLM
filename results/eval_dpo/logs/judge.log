@@ -1,0 +1,14 @@
+judging 2400 samples of 600 prompts with anthropic/claude-haiku-5.5
+  200/2400 ok=200 26s
+  400/2400 ok=400 51s
+  600/2400 ok=600 78s
+  800/2400 ok=800 103s
+  1000/2400 ok=1000 128s
+  1200/2400 ok=1200 152s
+  1400/2400 ok=1400 177s
+  1600/2400 ok=1600 203s
+  1800/2400 ok=1800 228s
+  2000/2400 ok=2000 253s
+  2200/2400 ok=2200 277s
+  2400/2400 ok=2400 303s
+ok 2400/2400  mean total 2.32  critical 0.14  truncated 0.02  looping 0.00  cost $0.54 (all verdicts, incl. cached)

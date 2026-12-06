@@ -1,0 +1,57 @@
+{
+  "prompts": 600,
+  "samples_judged": 2400,
+  "pointwise_selected": 261,
+  "pairs": 199,
+  "train": 179,
+  "eval": 20,
+  "drop_reasons": {
+    "gap_below_min": 34,
+    "chosen_below_min": 294,
+    "no_eligible_chosen": 11,
+    "pairwise_disagrees": 62
+  },
+  "pairwise_confirmation_rate": 0.762,
+  "all_samples": {
+    "judge_total": {
+      "mean": 2.32,
+      "median": 2.0
+    },
+    "critical_rate": 0.139,
+    "truncated_rate": 0.017,
+    "loop_rate": 0.002,
+    "invented_experience_rate": 0.121,
+    "tokens": {
+      "mean": 199.75,
+      "median": 181.0
+    }
+  },
+  "pairs_stats": {
+    "domains": {
+      "indoor_container": 109,
+      "outdoor_garden": 78,
+      "other_plant": 12
+    },
+    "chosen_total": {
+      "mean": 4.29,
+      "median": 4
+    },
+    "rejected_total": {
+      "mean": 1.25,
+      "median": 1
+    },
+    "rejected_critical": 63,
+    "rejected_truncated": 1,
+    "rejected_loop": 1,
+    "rejected_invented_experience": 33,
+    "chosen_tokens": {
+      "mean": 181.53,
+      "median": 155
+    },
+    "rejected_tokens": {
+      "mean": 194.16,
+      "median": 176
+    },
+    "chosen_longer_share": 0.457
+  }
+}

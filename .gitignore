@@ -25,5 +25,6 @@ data/judge_cache_sft/
 data/sft_v2/pool.jsonl
 .ipynb_checkpoints/
 *.log
+!results/eval_dpo/logs/*.log
 hf_cache/
 .cache/
