@@ -1,0 +1,23 @@
+{
+  "funnel": {
+    "judged_questions": 8213,
+    "fresh": 7129,
+    "no_image": 5175,
+    "text_sufficient": 5053,
+    "on_topic": 5024,
+    "fits_tokens": 4909,
+    "eligible_indoor": 1184,
+    "eligible_indoor_good_ref": 158,
+    "eligible_outdoor": 3725,
+    "eligible_outdoor_good_ref": 588
+  },
+  "n": 600,
+  "domains": {
+    "other_plant": 27,
+    "indoor_container": 300,
+    "outdoor_garden": 273
+  },
+  "good_reference": 458,
+  "ref_judge_total_mean": 5.3,
+  "prompt_tokens_median": 106.5
+}

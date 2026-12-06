@@ -74,8 +74,10 @@ class Runner:
         self.batch_size = batch_size
         self.seed = seed
 
-    def _generate(self, prompts: list[str], batch_idx: int) -> list[str]:
+    def _generate(self, prompts: list[str], batch_idx: int, n: int = 1, **overrides) -> list[str]:
+        """Returns len(prompts) * n texts, grouped by prompt. `overrides` replace model.yaml decoding."""
         torch = self.torch
+        gen = {**self.gen, **overrides}
         texts = []
         for p in prompts:
             msgs = [{"role": "system", "content": self.system}] if self.system else []
@@ -86,22 +88,23 @@ class Runner:
         with torch.no_grad():
             out = self.model.generate(
                 **enc,
-                max_new_tokens=int(self.gen.get("max_new_tokens", 512)),
-                do_sample=bool(self.gen.get("do_sample", True)),
-                temperature=float(self.gen.get("temperature", 0.2)),
-                top_p=float(self.gen.get("top_p", 0.9)),
+                max_new_tokens=int(gen.get("max_new_tokens", 512)),
+                do_sample=bool(gen.get("do_sample", True)),
+                temperature=float(gen.get("temperature", 0.2)),
+                top_p=float(gen.get("top_p", 0.9)),
+                num_return_sequences=n,
                 pad_token_id=self.tok.pad_token_id,
                 use_cache=True,
             )
-        n = enc["input_ids"].shape[1]
-        return [self.tok.decode(o[n:], skip_special_tokens=True).strip() for o in out]
+        plen = enc["input_ids"].shape[1]
+        return [self.tok.decode(o[plen:], skip_special_tokens=True).strip() for o in out]
 
-    def generate(self, variant: str, prompts: list[str], batch_idx: int) -> list[str]:
+    def generate(self, variant: str, prompts: list[str], batch_idx: int, n: int = 1, **overrides) -> list[str]:
         if variant == "base":
             with self.model.disable_adapter():
-                return self._generate(prompts, batch_idx)
+                return self._generate(prompts, batch_idx, n, **overrides)
         self.model.set_adapter(variant)
-        return self._generate(prompts, batch_idx)
+        return self._generate(prompts, batch_idx, n, **overrides)
 
 
 # ---------------------------------------------------------------- suites

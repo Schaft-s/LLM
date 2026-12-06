@@ -9,5 +9,6 @@ peft==0.17.1
 accelerate==1.10.1
 datasets==3.6.0
 numpy>=1.26.0,<2.3
+python-dotenv>=1.0.1
 # Linux/Colab only — needs CUDA 13 wheel
 bitsandbytes>=0.49.2,<0.51; platform_system == "Linux"

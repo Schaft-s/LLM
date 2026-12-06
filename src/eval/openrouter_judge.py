@@ -95,7 +95,26 @@ class OpenRouterJudge:
         order = self.cfg.get("provider_order") or []
         if order:
             body["provider"]["order"] = order
+        if self.cfg.get("provider_only"):
+            body["provider"]["only"] = self.cfg["provider_only"]
+        if body.get("temperature") is None:
+            body.pop("temperature", None)
+        if self.cfg.get("reasoning") is not None:
+            body["reasoning"] = self.cfg["reasoning"]
         return body
+
+    def _post(self, body: dict[str, Any]) -> tuple[dict[str, Any], str]:
+        """Send one chat completion; return (response json, message content). Raises on failure."""
+        headers = {
+            "Authorization": f"Bearer {self.api_key}",
+            "Content-Type": "application/json",
+            "HTTP-Referer": "https://github.com/local/rk1-houseplant-sft",
+            "X-Title": "RK1 Houseplant SFT Judge",
+        }
+        resp = requests.post(self.cfg["base_url"], headers=headers, json=body, timeout=90)
+        resp.raise_for_status()
+        data = resp.json()
+        return data, data["choices"][0]["message"]["content"]
 
     def judge(
         self,
@@ -124,22 +143,8 @@ class OpenRouterJudge:
             }
             return result
 
-        headers = {
-            "Authorization": f"Bearer {self.api_key}",
-            "Content-Type": "application/json",
-            "HTTP-Referer": "https://github.com/local/rk1-houseplant-sft",
-            "X-Title": "RK1 Houseplant SFT Judge",
-        }
         try:
-            resp = requests.post(
-                self.cfg["base_url"],
-                headers=headers,
-                json=body,
-                timeout=90,
-            )
-            resp.raise_for_status()
-            data = resp.json()
-            content = data["choices"][0]["message"]["content"]
+            data, content = self._post(body)
             scores = json.loads(content)
             total = sum(
                 int(scores[k])

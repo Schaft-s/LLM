@@ -72,10 +72,4 @@ class TargetJudge(OpenRouterJudge):
             "strict": True,
             "schema": TARGET_SCHEMA,
         }
-        if self.cfg.get("provider_only"):
-            body["provider"]["only"] = self.cfg["provider_only"]
-        if body.get("temperature") is None:
-            body.pop("temperature", None)
-        if self.cfg.get("reasoning") is not None:
-            body["reasoning"] = self.cfg["reasoning"]
         return body

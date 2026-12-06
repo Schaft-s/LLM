@@ -1,6 +1,6 @@
-# Houseplant SFT (RK1)
+# Houseplant SFT + DPO (RK1–RK2)
 
-Англоязычный QA по комнатным/горшечным растениям на `Qwen/Qwen2.5-3B-Instruct` с QLoRA на **Colab T4**. Локально готовятся данные и оценки; обучение — в `notebooks/rk1_colab.ipynb`.
+Англоязычный QA по комнатным/горшечным растениям на `Qwen/Qwen2.5-3B-Instruct` с QLoRA на **Colab T4**. Локально готовятся данные и оценки; обучение — в `notebooks/rk1_colab.ipynb` (SFT) и `notebooks/rk2_dpo_colab.ipynb` (DPO).
 
 ## Быстрый старт (локально)
 
@@ -64,6 +64,24 @@ LoRA-адаптер S1 (safetensors, + checkpoint-50/93) и копия резу�
 
 Воспроизвести оценку РК1 без обучения: коммит `efbe34a`, папка адаптера в `MyDrive/rk1_houseplant/s1_plant_qlora`, `notebooks/rk1_eval_overnight.ipynb` в Colab (T4), Secret `OPENROUTER_API_KEY`, Run all.
 
+## РК2: DPO поверх SFT
+
+DPO на парах предпочтений, собранных из ответов самой SFT-модели S2 (`s2_sft_v2`). Эталон DPO — тот же SFT-адаптер (второй замороженный адаптер PEFT), а не база. Все параметры, правило выбора прогона и гипотеза зафиксированы в `configs/dpo.yaml`.
+
+Конвейер:
+
+1. `scripts/build_dpo_prompts.py` (локально, уже выполнен) → `data/dpo/prompts.jsonl`: 600 вопросов Gardening SE вне SFT-train и вне dev/test (300 комнатных, 300 садовых).
+2. `scripts/generate_candidates.py` → SFT отвечает k=4 раза (T=0.8, top_p=0.95, ≤512 токенов).
+3. `scripts/judge_candidates.py` → Haiku 5.5 оценивает каждый ответ по рубрике 0–8 с флагом critical (другое семейство, чем судья оценки).
+4. `scripts/build_preference_pairs.py` → chosen = лучший допустимый ответ (не critical, не обрезан, без зацикливания и выдуманного опыта, ≥4), rejected = худший, разрыв ≥2; пара остаётся, только если тот же судья выбирает chosen в обоих порядках. Формат TRL: `prompt` / `chosen` / `rejected` (списки сообщений), `datasets.load_dataset("json", ...)`.
+5. `scripts/train_dpo.py` → три прогона: beta 0.1 × LR 5e-6 / 2e-5 и beta 0.3 × LR 2e-5; кривые — `scripts/plot_dpo_curves.py`.
+6. `scripts/run_dpo_eval.py` → base и SFT переиспользуются из `results/eval_s2` (скрипт сверяет конфиги), DPO-прогоны на dev, выбор, test, попарные сравнения DPO против SFT и базы в обоих порядках двумя судьями (`gpt-4o-mini`, `gemini-3.1-flash-lite`), win rate с bootstrap 95% CI и sign test.
+7. `scripts/analyze_dpo.py` → переходы по вопросам (исправленные и новые critical, зацикливания, выдуманный опыт), связь победы с длиной, примеры ответов и пар для отчёта.
+
+Запуск в Colab: `notebooks/rk2_dpo_colab.ipynb` (T4, Secret `OPENROUTER_API_KEY`, Run all). Нужен адаптер S2 в `MyDrive/rk1_houseplant/s2_sft_v2`. Всё пишется в `MyDrive/rk1_houseplant/rk2_dpo` и возобновляется. В конце ноутбук собирает `rk2_results.zip` без весов и кэшей: `data/` → `data/dpo/`, `eval/` → `results/eval_dpo/`.
+
+Локальный smoke всего конвейера (Qwen 0.5B на CPU, реальные судьи) — с отдельными конфигами в `runs/` и флагом `--allow-config-mismatch` у `run_dpo_eval.py`. Калибровка попарных судей на base vs S2 (dev): `scripts/pairwise_compare.py`, результаты — `results/rk2_calibration/`.
+
 ## Что уже в репозитории
 
 | Артефакт | Путь |
@@ -74,6 +92,9 @@ LoRA-адаптер S1 (safetensors, + checkpoint-50/93) и копия резу�
 | Автопроверка | `src/eval/checkers.py` + `tests/test_checkers.py` |
 | Judge | `src/eval/openrouter_judge.py`, `configs/judge.yaml` |
 | Train | `src/train/sft_qlora.py`, `scripts/train_qlora.py` |
+| DPO: конфиг, промпты | `configs/dpo.yaml`, `data/dpo/prompts.jsonl` |
+| DPO: пары, судьи | `src/data/preference.py`, `src/eval/pairwise_judge.py` |
+| DPO: обучение | `src/train/dpo_qlora.py`, `scripts/train_dpo.py` |
 | Журнал | `reports/experiment_log.md` |
 
 ## Лицензии данных

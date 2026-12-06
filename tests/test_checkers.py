@@ -1,6 +1,22 @@
 import pytest
 
-from src.eval.checkers import check_no_invented_experience, check_three_numbered_steps
+from src.eval.checkers import check_no_invented_experience, check_no_loop, check_three_numbered_steps
+
+
+def test_no_loop_pass():
+    text = (
+        "Brown tips on a Boston fern usually mean dry air. Group plants, use a pebble tray, "
+        "and keep the soil evenly moist. If the tips keep browning, check the water quality."
+    )
+    assert check_no_loop(text).passed
+
+
+def test_no_loop_fail_real_s2_output():
+    # degenerate repetition from the SFT v2 model on garden_test
+    text = " ".join(["Aluminum toxicity is a problem in acidic soils with low pH."] * 4)
+    r = check_no_loop(text)
+    assert not r.passed
+    assert "4x" in r.detail
 
 
 @pytest.mark.parametrize(

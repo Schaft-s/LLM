@@ -83,6 +83,20 @@ def check_no_invented_experience(text: str) -> CheckResult:
     return CheckResult("no_invented_experience", True, "ok")
 
 
+def check_no_loop(text: str, n: int = 8, max_repeats: int = 2) -> CheckResult:
+    """Fail if any word n-gram occurs more than `max_repeats` times (degenerate repetition)."""
+    words = re.findall(r"[a-z0-9']+", (text or "").lower())
+    counts: dict[tuple[str, ...], int] = {}
+    for i in range(len(words) - n + 1):
+        g = tuple(words[i : i + n])
+        counts[g] = counts.get(g, 0) + 1
+    if counts:
+        gram, k = max(counts.items(), key=lambda kv: kv[1])
+        if k > max_repeats:
+            return CheckResult("no_loop", False, f"{k}x {' '.join(gram)!r}")
+    return CheckResult("no_loop", True, "ok")
+
+
 def check_nonempty(text: str, min_chars: int = 1) -> CheckResult:
     ok = bool(text) and len(text.strip()) >= min_chars
     return CheckResult("nonempty", ok, "ok" if ok else "empty_or_too_short")
