@@ -105,15 +105,12 @@ DPO на парах предпочтений, собранных из ответ
 
 ## Финальный этап: RAG
 
-Завершён контролируемый эксперимент **base vs base+RAG** на Qwen2.5-3B-Instruct:
-локальный CPU GGUF и альтернативный Colab T4 NF4. Корпус — отобранный SFT train,
-без вопросов dev/test; BM25, источники, возобновление, два попарных судьи.
-RAG уступил базе: test 5.29 против 6.58/8; win rate 17.7% и 24.1% у двух судей. Модель проекта — исходная база без адаптера и без retrieval. Финальная серия выполнена на CPU; Colab T4 вариант подготовлен как резерв.
+Проверены две версии RAG на Qwen2.5-3B-Instruct. BM25 на CPU GGUF уступил базе на test: **5.29 против 6.58/8**. Гибрид на Colab T4 NF4 показал качество примерно на уровне базы на dev: **6.38 против 6.39/8**, общая точность **80%** у обоих. Независимый test гибрида не проводился. **Модель проекта — исходная база без адаптера и без retrieval.**
 
+- [Финальный отчёт](reports/final/final_report.md)
+- [Презентация PDF](reports/final/presentation.pdf) · [HTML](reports/final/presentation.html) · [текст выступления](reports/final/speaker_script_7min.md)
 - [Инструкция запуска, демо и сдачи](reports/final/README.md)
-- [Colab notebook](notebooks/final_rag_colab.ipynb)
-- [HTML-презентация, 10 слайдов](reports/final/presentation.html)
-- [Сопроводительный отчёт](reports/final/final_report.md)
+- [Резервный Colab-ноутбук для BM25](notebooks/final_rag_colab.ipynb)
 - Конфигурация: `configs/rag.yaml`; корпус и аудит: `data/rag/`.
 
 ### Срочная проверка гибридного поиска
@@ -123,5 +120,7 @@ RAG уступил базе: test 5.29 против 6.58/8; win rate 17.7% и 24
 [Протокол и статус запуска](results/rag_hybrid_budget_v2/README.md) · `results/rag_hybrid_budget_v2/status.json` · `run.log` · после оценки `summary.json` и `report.md`.
 
 ### Расширенный гибридный dev-прогон в Colab
+
+[Сводка](results/rag_hybrid_colab_v1/summary.json) · [ответы, трассировки поиска и оценки](results/rag_hybrid_colab_v1/) · [выполненный ноутбук](results/hybrid_rag_t4_dev_executed.ipynb).
 
 [Откройте notebook](notebooks/hybrid_rag_t4_dev.ipynb) с T4 GPU. Он сам клонирует этот репозиторий, скачивает закреплённые ONNX-модели поиска и запускает новое парное сравнение base/hybrid на 39 plant, 40 garden и 80 general dev задачах. Добавьте `OPENROUTER_API_KEY` в Colab Secrets; результаты сохраняются в Google Drive и допускают продолжение после перезапуска. Веса Qwen и ONNX-модели скачиваются при первом запуске. Это отдельная серия на NF4: её ответы не смешиваются с CPU GGUF результатами.

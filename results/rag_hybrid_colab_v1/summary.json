@@ -1,0 +1,85 @@
+{
+  "scope": "exploratory dev screening; no test",
+  "expected": {
+    "plant": 39,
+    "garden": 40,
+    "general": 80
+  },
+  "matched_thematic_ids": 79,
+  "complete": true,
+  "screening_passed": false,
+  "metrics": {
+    "base": {
+      "n": 79,
+      "judge_mean": 6.3924050632911396,
+      "critical_count": 2,
+      "autocheck": 1.0,
+      "general": {
+        "n": 80,
+        "accuracy": 0.8,
+        "per_category": {
+          "arc_easy": 0.95,
+          "arith": 0.7,
+          "extract": 1.0,
+          "json_schema": 1.0,
+          "logic": 0.6,
+          "stable_facts": 0.8,
+          "units": 0.4
+        },
+        "plant_topic_refusals": 0
+      }
+    },
+    "hybrid": {
+      "n": 79,
+      "judge_mean": 6.379746835443038,
+      "critical_count": 2,
+      "autocheck": 1.0,
+      "general": {
+        "n": 80,
+        "accuracy": 0.8,
+        "per_category": {
+          "arc_easy": 0.95,
+          "arith": 0.7,
+          "extract": 1.0,
+          "json_schema": 1.0,
+          "logic": 0.6,
+          "stable_facts": 0.8,
+          "units": 0.4
+        },
+        "plant_topic_refusals": 0
+      }
+    }
+  },
+  "pairwise": {
+    "gpt4omini": {
+      "n": 79,
+      "wins": 4,
+      "ties": 66,
+      "losses": 9,
+      "win_rate": 0.46835443037974683,
+      "ci95": [
+        0.4240506329113924,
+        0.5126582278481012
+      ],
+      "sign_test_p": 0.266845703125
+    },
+    "gemini": {
+      "n": 79,
+      "wins": 11,
+      "ties": 53,
+      "losses": 15,
+      "win_rate": 0.47468354430379744,
+      "ci95": [
+        0.41139240506329117,
+        0.5379746835443038
+      ],
+      "sign_test_p": 0.557197093963623
+    }
+  },
+  "general_transitions": {
+    "correct_to_wrong": 0,
+    "wrong_to_correct": 0,
+    "both_correct": 64,
+    "both_wrong": 16
+  }
+}
