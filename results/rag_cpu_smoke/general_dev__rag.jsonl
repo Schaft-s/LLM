@@ -1,0 +1,1 @@
+{"id": "arith-dev-00", "prompt": "Compute 91 + 24. Reply with only the integer.", "variant": "rag", "prediction": "115", "retrieval": [], "input_tokens": 102, "output_tokens": 3, "finish_reason": "stop", "seconds": 1.4655647359322757, "seed": 163933059, "gold": "115", "check": "exact", "category": "arith"}

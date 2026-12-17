@@ -1,0 +1,123 @@
+{
+  "split": "dev",
+  "metrics": {
+    "base": {
+      "coverage": {
+        "plant": {
+          "expected": 39,
+          "generated": 1,
+          "judged": 1
+        },
+        "garden": {
+          "expected": 40,
+          "generated": 1,
+          "judged": 1
+        },
+        "general": {
+          "expected": 80,
+          "generated": 1
+        }
+      },
+      "general": {
+        "n": 1,
+        "accuracy": 1.0,
+        "per_category": {
+          "arith": 1.0
+        },
+        "plant_topic_refusals": 0
+      },
+      "judge_mean": 7,
+      "critical_rate": 0,
+      "autocheck": 1,
+      "words_median": 151.0,
+      "latency_median": 17.86792728304863,
+      "retrieval_rate": 0,
+      "citation_valid_rate": null,
+      "citation_answer_rate": 0,
+      "truncation_rate": 0
+    },
+    "rag": {
+      "coverage": {
+        "plant": {
+          "expected": 39,
+          "generated": 1,
+          "judged": 1
+        },
+        "garden": {
+          "expected": 40,
+          "generated": 1,
+          "judged": 1
+        },
+        "general": {
+          "expected": 80,
+          "generated": 1
+        }
+      },
+      "general": {
+        "n": 1,
+        "accuracy": 1.0,
+        "per_category": {
+          "arith": 1.0
+        },
+        "plant_topic_refusals": 0
+      },
+      "judge_mean": 6,
+      "critical_rate": 0,
+      "autocheck": 1,
+      "words_median": 137.5,
+      "latency_median": 29.49950438051019,
+      "retrieval_rate": 1,
+      "citation_valid_rate": null,
+      "citation_answer_rate": 0,
+      "truncation_rate": 0,
+      "general_transitions": {
+        "correct_to_wrong": 0,
+        "wrong_to_correct": 0,
+        "both_correct": 1,
+        "both_wrong": 0
+      }
+    }
+  },
+  "pairwise": {
+    "gpt4omini": {
+      "complete": false,
+      "n": 2,
+      "wins": 0,
+      "ties": 0,
+      "losses": 2,
+      "win_rate": 0.0,
+      "ci95": [
+        0.0,
+        0.0
+      ],
+      "sign_test_p": 0.5,
+      "first_position_rate": 0.5,
+      "tie_rate": 0.0,
+      "order_consistency": 1.0,
+      "longer_wins_rate": 1.0
+    },
+    "gemini": {
+      "complete": false,
+      "n": 2,
+      "wins": 0,
+      "ties": 0,
+      "losses": 2,
+      "win_rate": 0.0,
+      "ci95": [
+        0.0,
+        0.0
+      ],
+      "sign_test_p": 0.5,
+      "first_position_rate": 0.25,
+      "tie_rate": 0.25,
+      "order_consistency": 0.5,
+      "longer_wins_rate": 1.0
+    }
+  },
+  "decision": {
+    "complete": false,
+    "selected": null,
+    "reason": "Incomplete generation or judge coverage"
+  },
+  "historical_comparison": "results/eval_dpo/summary.md; historical NF4 results are not a controlled CPU RAG effect"
+}

@@ -1,0 +1,22 @@
+{
+  "status": "CPU smoke passed",
+  "runtime": "llama-cpp-python 0.3.18, AVX2, native/AVX512/AMX disabled",
+  "peak_rss_observed_mb": 2235,
+  "samples": [
+    {
+      "variant": "base",
+      "seconds": 18.721565722022206,
+      "input_tokens": 110,
+      "output_tokens": 217,
+      "finish_reason": "stop"
+    },
+    {
+      "variant": "rag",
+      "seconds": 38.0877819089219,
+      "input_tokens": 1125,
+      "output_tokens": 255,
+      "finish_reason": "stop"
+    }
+  ],
+  "quality_note": "Smoke proves executability, not quality. RAG sample incorrectly links pooling water to dry bark; complete evaluation is required."
+}

@@ -1,0 +1,140 @@
+{
+  "split": "test",
+  "metrics": {
+    "base": {
+      "coverage": {
+        "plant": {
+          "expected": 39,
+          "generated": 39,
+          "judged": 39
+        },
+        "garden": {
+          "expected": 40,
+          "generated": 40,
+          "judged": 40
+        },
+        "general": {
+          "expected": 160,
+          "generated": 160
+        }
+      },
+      "general": {
+        "n": 160,
+        "accuracy": 0.78125,
+        "per_category": {
+          "arc_easy": 0.95,
+          "arith": 0.9,
+          "extract": 0.65,
+          "json_schema": 1.0,
+          "logic": 0.45,
+          "stable_facts": 0.85,
+          "units": 0.5
+        },
+        "plant_topic_refusals": 0
+      },
+      "judge_mean": 6.582278481012659,
+      "critical_rate": 0.0379746835443038,
+      "autocheck": 1,
+      "words_median": 256,
+      "latency_median": 92.60614171205088,
+      "retrieval_rate": 0,
+      "citation_valid_rate": null,
+      "citation_answer_rate": 0,
+      "truncation_rate": 0.06329113924050633
+    },
+    "rag": {
+      "coverage": {
+        "plant": {
+          "expected": 39,
+          "generated": 39,
+          "judged": 39
+        },
+        "garden": {
+          "expected": 40,
+          "generated": 40,
+          "judged": 40
+        },
+        "general": {
+          "expected": 160,
+          "generated": 160
+        }
+      },
+      "general": {
+        "n": 160,
+        "accuracy": 0.775,
+        "per_category": {
+          "arc_easy": 0.95,
+          "arith": 0.9,
+          "extract": 0.65,
+          "json_schema": 1.0,
+          "logic": 0.45,
+          "stable_facts": 0.8,
+          "units": 0.5
+        },
+        "plant_topic_refusals": 0
+      },
+      "judge_mean": 5.291139240506329,
+      "critical_rate": 0.05063291139240506,
+      "autocheck": 1,
+      "words_median": 244,
+      "latency_median": 127.24015308986418,
+      "retrieval_rate": 0.9493670886075949,
+      "citation_valid_rate": 1,
+      "citation_answer_rate": 0.10126582278481013,
+      "truncation_rate": 0.012658227848101266,
+      "general_transitions": {
+        "correct_to_wrong": 1,
+        "wrong_to_correct": 0,
+        "both_correct": 124,
+        "both_wrong": 35
+      }
+    }
+  },
+  "pairwise": {
+    "gpt4omini": {
+      "complete": true,
+      "n": 79,
+      "wins": 3,
+      "ties": 22,
+      "losses": 54,
+      "win_rate": 0.17721518987341772,
+      "ci95": [
+        0.12025316455696203,
+        0.2468354430379747
+      ],
+      "sign_test_p": 4.290179322907761e-13,
+      "first_position_rate": 0.5632911392405063,
+      "tie_rate": 0.0379746835443038,
+      "order_consistency": 0.759493670886076,
+      "longer_wins_rate": 0.6491228070175439
+    },
+    "gemini": {
+      "complete": true,
+      "n": 79,
+      "wins": 12,
+      "ties": 14,
+      "losses": 53,
+      "win_rate": 0.24050632911392406,
+      "ci95": [
+        0.16455696202531644,
+        0.3227848101265823
+      ],
+      "sign_test_p": 2.786234342464335e-07,
+      "first_position_rate": 0.4810126582278481,
+      "tie_rate": 0.08860759493670886,
+      "order_consistency": 0.8354430379746836,
+      "longer_wins_rate": 0.676923076923077
+    }
+  },
+  "decision": {
+    "complete": true,
+    "selected": "base",
+    "general_guard": true,
+    "judge_gain": false,
+    "no_critical_increase": false,
+    "selected_on_dev": "base",
+    "hypothesis_confirmed": false,
+    "project_model": "base"
+  },
+  "historical_comparison": "results/eval_dpo/summary.md; historical NF4 results are not a controlled CPU RAG effect"
+}

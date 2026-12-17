@@ -1,0 +1,149 @@
+{
+  "scope": "fixed stratified DEV screening; no test or confirmatory claim",
+  "expected_thematic": 24,
+  "matched_ids": [
+    "gardening-q124-a172",
+    "gardening-q1347-a1349",
+    "gardening-q14213-a14215",
+    "gardening-q14840-a14997",
+    "gardening-q17592-a17621",
+    "gardening-q23022-a23048",
+    "gardening-q23518-a23519",
+    "gardening-q23637-a23638",
+    "gardening-q26421-a26428",
+    "gardening-q3058-a3067",
+    "gardening-q30820-a30821",
+    "gardening-q36098-a36806",
+    "gardening-q37857-a37861",
+    "gardening-q38353-a38859",
+    "gardening-q38522-a65979",
+    "gardening-q3988-a3990",
+    "gardening-q42061-a42062",
+    "gardening-q4248-a4249",
+    "gardening-q4921-a4925",
+    "gardening-q57385-a57390",
+    "gardening-q7432-a7433",
+    "gardening-q7689-a7701",
+    "gardening-q816-a818"
+  ],
+  "complete": false,
+  "metrics": {
+    "base": {
+      "n": 23,
+      "judge_mean": 6.565217391304348,
+      "critical_count": 0,
+      "autocheck": 1.0,
+      "words_median": 236,
+      "general": {
+        "n": 80,
+        "accuracy": 0.8,
+        "per_category": {
+          "arc_easy": 0.95,
+          "arith": 1.0,
+          "extract": 0.7,
+          "json_schema": 1.0,
+          "logic": 0.6,
+          "stable_facts": 0.8,
+          "units": 0.4
+        },
+        "plant_topic_refusals": 0
+      }
+    },
+    "bm25": {
+      "n": 23,
+      "judge_mean": 5.130434782608695,
+      "critical_count": 2,
+      "autocheck": 1.0,
+      "words_median": 181,
+      "general": {
+        "n": 80,
+        "accuracy": 0.7875,
+        "per_category": {
+          "arc_easy": 0.95,
+          "arith": 1.0,
+          "extract": 0.7,
+          "json_schema": 1.0,
+          "logic": 0.6,
+          "stable_facts": 0.7,
+          "units": 0.4
+        },
+        "plant_topic_refusals": 0
+      }
+    },
+    "hybrid": {
+      "n": 23,
+      "judge_mean": 6.478260869565218,
+      "critical_count": 0,
+      "autocheck": 1.0,
+      "words_median": 216,
+      "general": {
+        "n": 80,
+        "accuracy": 0.8,
+        "per_category": {
+          "arc_easy": 0.95,
+          "arith": 1.0,
+          "extract": 0.7,
+          "json_schema": 1.0,
+          "logic": 0.6,
+          "stable_facts": 0.8,
+          "units": 0.4
+        },
+        "plant_topic_refusals": 0
+      }
+    }
+  },
+  "pairwise": {
+    "gpt4omini": {
+      "n": 23,
+      "wins": 1,
+      "ties": 18,
+      "losses": 4,
+      "win_rate": 0.43478260869565216,
+      "ci95": [
+        0.34782608695652173,
+        0.5217391304347826
+      ],
+      "sign_test_p": 0.375,
+      "first_position_rate": 0.1956521739130435,
+      "tie_rate": 0.6956521739130435,
+      "order_consistency": 0.9130434782608695
+    },
+    "gemini": {
+      "n": 23,
+      "wins": 3,
+      "ties": 16,
+      "losses": 4,
+      "win_rate": 0.4782608695652174,
+      "ci95": [
+        0.3695652173913043,
+        0.5869565217391305
+      ],
+      "sign_test_p": 1.0,
+      "first_position_rate": 0.15217391304347827,
+      "tie_rate": 0.717391304347826,
+      "order_consistency": 0.9565217391304348
+    }
+  },
+  "general_transitions": {
+    "correct_to_wrong": 0,
+    "wrong_to_correct": 0,
+    "both_correct": 64,
+    "both_wrong": 16
+  },
+  "screening_passed": false,
+  "project_model": "base_pending_independent_confirmation",
+  "generation_coverage": {
+    "plant": {
+      "expected": 12,
+      "done": 12
+    },
+    "garden": {
+      "expected": 12,
+      "done": 11
+    },
+    "general": {
+      "expected": 80,
+      "done": 80
+    }
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "plant": {
+    "expected": 12,
+    "done": 12
+  },
+  "garden": {
+    "expected": 12,
+    "done": 11
+  },
+  "general": {
+    "expected": 80,
+    "done": 80
+  }
+}

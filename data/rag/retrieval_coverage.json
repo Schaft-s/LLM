@@ -1,0 +1,26 @@
+{
+  "plant_dev": {
+    "n": 39,
+    "retrieval_nonempty": 39
+  },
+  "garden_dev": {
+    "n": 40,
+    "retrieval_nonempty": 39
+  },
+  "general_dev": {
+    "n": 80,
+    "retrieval_nonempty": 6
+  },
+  "plant_test": {
+    "n": 39,
+    "retrieval_nonempty": 38
+  },
+  "garden_test": {
+    "n": 40,
+    "retrieval_nonempty": 37
+  },
+  "general_test": {
+    "n": 160,
+    "retrieval_nonempty": 7
+  }
+}

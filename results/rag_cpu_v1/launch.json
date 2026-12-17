@@ -1,0 +1,4 @@
+{
+  "pid": 50689,
+  "command": ".venv/bin/python scripts/run_final_experiment.py --out-dir results/rag_cpu_v1 --pdf"
+}

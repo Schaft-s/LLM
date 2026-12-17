@@ -1,0 +1,5 @@
+# Add to the existing CPU .venv; do not reinstall the working llama.cpp runtime.
+fastembed==0.7.4
+onnxruntime==1.32.0
+tokenizers==0.23.3
+huggingface-hub==1.33.0

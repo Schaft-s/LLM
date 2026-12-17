@@ -1,0 +1,10 @@
+{
+  "complete": true,
+  "selected": "base",
+  "general_guard": true,
+  "judge_gain": false,
+  "no_critical_increase": false,
+  "selected_on_dev": "base",
+  "hypothesis_confirmed": false,
+  "project_model": "base"
+}

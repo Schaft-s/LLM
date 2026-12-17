@@ -1,0 +1,14 @@
+{
+  "plant": {
+    "n": 12,
+    "with_context": 4
+  },
+  "garden": {
+    "n": 12,
+    "with_context": 4
+  },
+  "general": {
+    "n": 80,
+    "with_context": 0
+  }
+}

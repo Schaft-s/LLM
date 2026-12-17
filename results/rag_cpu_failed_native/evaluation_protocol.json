@@ -1,0 +1,43 @@
+{
+  "judge": {
+    "provider": "openrouter",
+    "base_url": "https://openrouter.ai/api/v1/chat/completions",
+    "model": "openai/gpt-4o-mini",
+    "temperature": 0,
+    "max_tokens": 800,
+    "allow_fallbacks": false,
+    "require_parameters": true,
+    "provider_order": [],
+    "rubric_version": "plant_care_v1",
+    "score_dims": [
+      "factual_correctness",
+      "context_fit",
+      "practicality",
+      "calibrated_uncertainty"
+    ],
+    "score_range": [
+      0,
+      2
+    ],
+    "total_range": [
+      0,
+      8
+    ],
+    "cache_dir": "results/rag_cpu_smoke/judge_cache",
+    "results_dir": "reports/metrics/judge"
+  },
+  "pairwise": [
+    {
+      "name": "gpt4omini",
+      "model": "openai/gpt-4o-mini",
+      "temperature": 0
+    },
+    {
+      "name": "gemini",
+      "model": "google/gemini-3.1-flash-lite",
+      "temperature": 0
+    }
+  ],
+  "bootstrap": 2000,
+  "version": "rag_eval_v1"
+}

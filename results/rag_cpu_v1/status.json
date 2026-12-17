@@ -1,0 +1,13 @@
+{
+  "pid": 50689,
+  "backend": "cpu",
+  "state": "finished",
+  "command": [
+    "scripts/build_final_materials.py",
+    "--run-dir",
+    "results/rag_cpu_v1",
+    "--pdf"
+  ],
+  "updated_at": "2026-12-17T05:05:59.462394+00:00",
+  "stage": "complete"
+}

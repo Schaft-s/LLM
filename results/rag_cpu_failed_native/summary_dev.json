@@ -1,0 +1,93 @@
+{
+  "split": "dev",
+  "metrics": {
+    "base": {
+      "coverage": {
+        "plant": {
+          "expected": 39,
+          "generated": 0,
+          "judged": 0
+        },
+        "garden": {
+          "expected": 40,
+          "generated": 0,
+          "judged": 0
+        },
+        "general": {
+          "expected": 80,
+          "generated": 0
+        }
+      },
+      "general": {
+        "n": 0,
+        "accuracy": 0.0,
+        "per_category": {},
+        "plant_topic_refusals": 0
+      },
+      "judge_mean": null,
+      "critical_rate": null,
+      "autocheck": null,
+      "words_median": null,
+      "latency_median": null,
+      "retrieval_rate": null,
+      "citation_valid_rate": null,
+      "citation_answer_rate": null,
+      "truncation_rate": null
+    },
+    "rag": {
+      "coverage": {
+        "plant": {
+          "expected": 39,
+          "generated": 0,
+          "judged": 0
+        },
+        "garden": {
+          "expected": 40,
+          "generated": 0,
+          "judged": 0
+        },
+        "general": {
+          "expected": 80,
+          "generated": 0
+        }
+      },
+      "general": {
+        "n": 0,
+        "accuracy": 0.0,
+        "per_category": {},
+        "plant_topic_refusals": 0
+      },
+      "judge_mean": null,
+      "critical_rate": null,
+      "autocheck": null,
+      "words_median": null,
+      "latency_median": null,
+      "retrieval_rate": null,
+      "citation_valid_rate": null,
+      "citation_answer_rate": null,
+      "truncation_rate": null,
+      "general_transitions": {
+        "correct_to_wrong": 0,
+        "wrong_to_correct": 0,
+        "both_correct": 0,
+        "both_wrong": 0
+      }
+    }
+  },
+  "pairwise": {
+    "gpt4omini": {
+      "complete": false,
+      "longer_wins_rate": null
+    },
+    "gemini": {
+      "complete": false,
+      "longer_wins_rate": null
+    }
+  },
+  "decision": {
+    "complete": false,
+    "selected": null,
+    "reason": "Incomplete generation or judge coverage"
+  },
+  "historical_comparison": "results/eval_dpo/summary.md; historical NF4 results are not a controlled CPU RAG effect"
+}

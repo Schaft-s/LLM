@@ -1,0 +1,7 @@
+{
+  "status": "failed",
+  "phase": "initial inference",
+  "exit_code": 132,
+  "signal": "SIGILL",
+  "note": "Native build loaded weights but failed before first answer; retry with AVX2 build, native/AVX512/AMX disabled."
+}

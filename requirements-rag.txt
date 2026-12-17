@@ -1,0 +1,9 @@
+# CPU inference. Requires a C/C++ compiler + CMake; use a compatible wheel if available.
+llama-cpp-python==0.3.18
+numpy>=1.26,<3
+pyyaml>=6.0.1
+requests>=2.32.0
+python-dotenv>=1.0.1
+jsonschema>=4.22.0
+pytest>=8.2.0
+huggingface-hub>=0.26

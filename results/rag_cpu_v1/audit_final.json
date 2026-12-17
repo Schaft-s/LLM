@@ -1,0 +1,97 @@
+{
+  "status": "passed",
+  "checks": "Exact IDs, prompts, judged predictions, means, general accuracy, critical rates, autocheck, pairwise statistics, frozen code/data hashes",
+  "totals": {
+    "generations": 796,
+    "absolute_judgments": 316,
+    "paired_questions": 316,
+    "pairwise_verdicts": 632
+  },
+  "details": {
+    "dev": {
+      "base": {
+        "general_correct": 64,
+        "critical_count": 1,
+        "citations_answers": 0,
+        "general_retrieval_count": 0,
+        "dimensions": {
+          "factual_correctness": 1.5822784810126582,
+          "context_fit": 1.9240506329113924,
+          "practicality": 1.7974683544303798,
+          "calibrated_uncertainty": 1.1772151898734178
+        },
+        "suite_means": {
+          "plant": 6.333333333333333,
+          "garden": 6.625
+        }
+      },
+      "rag": {
+        "general_correct": 63,
+        "critical_count": 6,
+        "citations_answers": 2,
+        "general_retrieval_count": 6,
+        "dimensions": {
+          "factual_correctness": 1.240506329113924,
+          "context_fit": 1.5696202531645569,
+          "practicality": 1.4177215189873418,
+          "calibrated_uncertainty": 1.1645569620253164
+        },
+        "suite_means": {
+          "plant": 5.615384615384615,
+          "garden": 5.175
+        }
+      }
+    },
+    "test": {
+      "base": {
+        "general_correct": 125,
+        "critical_count": 3,
+        "citations_answers": 0,
+        "general_retrieval_count": 0,
+        "dimensions": {
+          "factual_correctness": 1.6582278481012658,
+          "context_fit": 1.9367088607594938,
+          "practicality": 1.8734177215189873,
+          "calibrated_uncertainty": 1.1139240506329113
+        },
+        "suite_means": {
+          "plant": 6.6923076923076925,
+          "garden": 6.475
+        }
+      },
+      "rag": {
+        "general_correct": 124,
+        "critical_count": 4,
+        "citations_answers": 8,
+        "general_retrieval_count": 7,
+        "dimensions": {
+          "factual_correctness": 1.240506329113924,
+          "context_fit": 1.5443037974683544,
+          "practicality": 1.3924050632911393,
+          "calibrated_uncertainty": 1.1139240506329113
+        },
+        "suite_means": {
+          "plant": 5.410256410256411,
+          "garden": 5.175
+        }
+      }
+    }
+  },
+  "general_exact_prompt_overlap_test_ids": [
+    "units-test-01",
+    "units-test-02",
+    "units-test-03",
+    "units-test-07",
+    "units-test-18",
+    "facts-test-10",
+    "facts-test-11",
+    "facts-test-12",
+    "facts-test-13",
+    "facts-test-14",
+    "facts-test-15",
+    "facts-test-16",
+    "facts-test-17",
+    "facts-test-18",
+    "facts-test-19"
+  ]
+}

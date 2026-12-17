@@ -1,0 +1,10 @@
+{
+  "train_pairs": 1060,
+  "excluded_pairs": [],
+  "chunks": 1631,
+  "questions": 1004,
+  "corpus_sha256": "25bfcf28ef072700c4ecea9c833c30c7a2044fabefc37a7464f4631d00e987bf",
+  "heldout_questions": 158,
+  "config_sha256": "25b0c0152deab9530f2d08f91d89b7609d06fbc55f464e6014e68acc33a549a0",
+  "source_sha256": "d66e899793b05e06913175fa06ebf13c2faaffcfc3aad04a158a71c540105ba2"
+}

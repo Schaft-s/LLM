@@ -102,3 +102,26 @@ DPO на парах предпочтений, собранных из ответ
 ## Лицензии данных
 
 Посты Gardening Stack Exchange — CC BY-SA (версии в метаданных постов). Сохраняйте атрибуцию из `data/manifests/plant_metadata.jsonl`.
+
+## Финальный этап: RAG
+
+Завершён контролируемый эксперимент **base vs base+RAG** на Qwen2.5-3B-Instruct:
+локальный CPU GGUF и альтернативный Colab T4 NF4. Корпус — отобранный SFT train,
+без вопросов dev/test; BM25, источники, возобновление, два попарных судьи.
+RAG уступил базе: test 5.29 против 6.58/8; win rate 17.7% и 24.1% у двух судей. Модель проекта — исходная база без адаптера и без retrieval. Финальная серия выполнена на CPU; Colab T4 вариант подготовлен как резерв.
+
+- [Инструкция запуска, демо и сдачи](reports/final/README.md)
+- [Colab notebook](notebooks/final_rag_colab.ipynb)
+- [HTML-презентация, 10 слайдов](reports/final/presentation.html)
+- [Сопроводительный отчёт](reports/final/final_report.md)
+- Конфигурация: `configs/rag.yaml`; корпус и аудит: `data/rag/`.
+
+### Срочная проверка гибридного поиска
+
+`rag_hybrid_budget_v2`: BM25 + BGE-small + RRF + MiniLM reranker, отдельная фиксированная dev-выборка 24 тематических вопроса и 80 general. Готовые контроли переиспользованы. Прогон ограничен сроком, результаты сохраняются отдельно и не являются независимой test-проверкой.
+
+[Протокол и статус запуска](results/rag_hybrid_budget_v2/README.md) · `results/rag_hybrid_budget_v2/status.json` · `run.log` · после оценки `summary.json` и `report.md`.
+
+### Расширенный гибридный dev-прогон в Colab
+
+[Откройте notebook](notebooks/hybrid_rag_t4_dev.ipynb) с T4 GPU. Он сам клонирует этот репозиторий, скачивает закреплённые ONNX-модели поиска и запускает новое парное сравнение base/hybrid на 39 plant, 40 garden и 80 general dev задачах. Добавьте `OPENROUTER_API_KEY` в Colab Secrets; результаты сохраняются в Google Drive и допускают продолжение после перезапуска. Веса Qwen и ONNX-модели скачиваются при первом запуске. Это отдельная серия на NF4: её ответы не смешиваются с CPU GGUF результатами.
